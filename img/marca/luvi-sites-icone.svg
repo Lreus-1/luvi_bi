@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Luvi Sites">
+  <defs>
+    <linearGradient id="o" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6d98a"/><stop offset=".5" stop-color="#e6b53c"/><stop offset="1" stop-color="#c98d1a"/></linearGradient>
+    <linearGradient id="n" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22406a"/><stop offset="1" stop-color="#0b1426"/></linearGradient>
+    <linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#o)"/>
+  <rect width="64" height="64" rx="16" fill="url(#b)"/>
+  <rect x="10" y="12" width="44" height="40" rx="8" fill="url(#n)"/>
+  <circle cx="17" cy="19" r="2" fill="#f6d98a"/><circle cx="23" cy="19" r="2" fill="#f6d98a" opacity=".6"/><circle cx="29" cy="19" r="2" fill="#f6d98a" opacity=".35"/>
+  <path d="M24 28v15h16" fill="none" stroke="url(#o)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
