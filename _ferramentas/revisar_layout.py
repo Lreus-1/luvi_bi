@@ -26,13 +26,14 @@ JS = r"""
   for (const b of document.querySelectorAll('main > section, footer.closing')) {
     const rb = b.getBoundingClientRect();
     for (const e of b.querySelectorAll('*')) {
-      if (!vis(e)) continue;
+      if (!vis(e) || (e.closest('details:not([open])') && !e.closest('summary'))) continue;
       const r = e.getBoundingClientRect();
       if (r.bottom > rb.bottom + 2) { out.vazando.push(nome(b) + ' ← ' + nome(e) + ' (+' + Math.round(r.bottom - rb.bottom) + 'px)'); break; }
     }
   }
   // 2) textos que se sobrepõem (elementos com texto próprio, um não dentro do outro)
-  const txt = [...document.querySelectorAll('body *')].filter(e => vis(e) &&
+  const fechado = e => e.closest('details:not([open])') && !e.closest('summary');
+  const txt = [...document.querySelectorAll('body *')].filter(e => vis(e) && !fechado(e) &&
     [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()));
   const rs = txt.map(e => { const rg = document.createRange(); rg.selectNodeContents(e); return [e, rg.getBoundingClientRect()]; });
   for (let i = 0; i < rs.length; i++) for (let j = i + 1; j < rs.length; j++) {
@@ -54,10 +55,12 @@ with sync_playwright() as p:
     total = 0
     for w, h in TAMANHOS:
         pg = nav.new_page(viewport={"width": w, "height": h})
-        pg.goto("http://127.0.0.1:4321" + PAGINA, wait_until="networkidle")
+        pg.goto((sys.argv[3] if len(sys.argv) > 3 else "http://127.0.0.1:4321") + PAGINA, wait_until="networkidle")
         pg.wait_for_timeout(2800)  # as animações de entrada terminam (mo-safe em 2,5 s)
-        pg.evaluate("window.scrollTo(0, document.body.scrollHeight)")
-        pg.wait_for_timeout(600)
+        # rola aos poucos, para os elementos que aparecem ao rolar (.rv) entrarem como para uma pessoa
+        pg.evaluate("""async () => { for (let y = 0; y < document.body.scrollHeight; y += innerHeight * .6) {
+            window.scrollTo(0, y); await new Promise(r => setTimeout(r, 120)); } }""")
+        pg.wait_for_timeout(1000)
         pg.evaluate("window.scrollTo(0, 0)")
         pg.wait_for_timeout(300)
         r = pg.evaluate(JS)
