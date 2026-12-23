@@ -1,311 +1,625 @@
 <!doctype html>
-<html lang="pt-BR" data-type="service" data-radius="soft" data-buttons="block" data-motion>
+<html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Luvi Sites: site para o seu negócio, pronto antes de pagar</title>
-<meta name="description" content="A Luvi Sites faz sites para salões, barbearias, clínicas, escritórios e pequenos negócios de Santa Catarina. Você vê o site pronto antes de pagar.">
+<meta name="description" content="A Luvi Sites cria sites para salões, barbearias, clínicas, escritórios e pequenos negócios de Santa Catarina. Você vê o site pronto antes de pagar.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Luvi Sites: site para o seu negócio, pronto antes de pagar">
 <meta property="og:description" content="Sites para pequenos negócios, com botão de WhatsApp, mapa e fotos do seu trabalho. Veja os modelos.">
-<meta property="og:image" content="https://luvibi.com.br/img/modelos/barbearia-navalha-de-ouro.jpg">
+<meta property="og:image" content="https://luvibi.com.br/img/modelos/barbearia-navalha-de-ouro-pc.jpg">
 <meta property="og:url" content="https://luvibi.com.br/sites">
 <link rel="canonical" href="https://luvibi.com.br/sites">
 <link rel="icon" href="img/luvi-logo-s.png" type="image/png">
-<meta name="theme-color" content="#f6f8fb">
+<meta name="theme-color" content="#070b14">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Sora:wght@400..600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/system.css">
-<link rel="stylesheet" href="assets/ui/cards.css">
-<link rel="stylesheet" href="assets/motion/motion.css">
-<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
-<link rel="stylesheet" href="assets/layout/layout.css">
-<link rel="stylesheet" href="assets/icons/icon.css">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
+/* Luvi Sites: página própria, sem o sistema de layout do site de dashboards.
+   Regra da casa: nada de cor sólida em fundo, botão ou quadro; tudo em degradê. */
 :root {
-  --p-bg: #f6f8fb; --p-surface: #ecf1f7; --p-ink: #1e2a38; --p-muted: #5a6b7e;
-  --p-accent: #234b73; --p-accent-ink: #ffffff; --p-action: #234b73; --p-action-ink: #ffffff;
-  --p-inv-bg: #234b73; --p-inv-surface: #2f5c87; --p-inv-ink: #f6f8fb; --p-inv-muted: #c3d0de;
-  --p-inv-accent: #e6b53c; --p-inv-accent-ink: #1b3a5a; --p-inv-action: #e6b53c; --p-inv-action-ink: #1b3a5a;
-  --font-display: "DM Serif Display", Georgia, serif;
-  --font-text: "Sora", system-ui, sans-serif;
-  --display-weight: 400;
-  --display-tracking: -0.012em;
-  --display-tracking-xl: -0.015em;
+  --ink: #eef2f8; --muted: #9aa8bd; --dim: #6b7a90;
+  --gold-1: #f6d98a; --gold-2: #e6b53c; --gold-3: #c98d1a;
+  --blue-1: #7fb2ff; --blue-2: #3d7bff; --blue-3: #234b73;
+  --line: rgba(160, 185, 220, .14);
+  --card: linear-gradient(160deg, rgba(28, 41, 64, .72) 0%, rgba(12, 19, 33, .72) 100%);
+  --gold: linear-gradient(135deg, var(--gold-1) 0%, var(--gold-2) 45%, var(--gold-3) 100%);
+  --display: "Bricolage Grotesque", "Plus Jakarta Sans", system-ui, sans-serif;
+  --text: "Plus Jakarta Sans", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+  --r: 18px; --wrap: 1180px;
 }
-</style>
-<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
-<script src="assets/backgrounds/backgrounds.js"></script>
-<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
-<style>
-  /* the same gold rule, kicker and navy hero as the dashboards page */
-  .section-head h2::before { content: ""; display: block; width: 38px; height: 3px; background: #e6b53c; border-radius: 2px; margin-bottom: 16px; }
-  .hero__kicker { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; color: #f0c964; }
-  .hero__kicker .dot { background: #e6b53c; }
-  h1 em { font-style: normal; color: #f0c964; }
-  .hero.ground-inverse { background: radial-gradient(ellipse at 72% 38%, rgba(230,181,60,.12) 0%, transparent 58%), linear-gradient(135deg, #234b73 0%, #2f5c87 55%, #3d6a96 100%); }
-  .close__word { line-height: .9; overflow: visible; }
-  .brand-logo { display: block; height: 44px; width: auto; }
-  .logo-tile { display: inline-flex; background: #fff; padding: 8px 12px; border-radius: var(--r-sm); }
-  .logo-tile .brand-logo { height: 40px; }
-  .nav .logo-tile { padding: 4px 10px; }
-  .nav .logo-tile .brand-logo { height: 38px; }
-  .nav__link[aria-current="page"] { color: #f0c964; }
-  @media (max-width: 380px) { .nav .brand-logo { height: 30px; } .nav .logo-tile { padding: 4px 8px; } .nav:not(.is-open) .nav__actions { display: none; } .nav:not(.is-open) .nav__toggle { margin-left: auto; } }
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; color: var(--ink); font: 400 16px/1.6 var(--text); -webkit-font-smoothing: antialiased;
+  background: radial-gradient(ellipse 80% 50% at 85% 0%, rgba(61,123,255,.16) 0%, transparent 60%),
+              radial-gradient(ellipse 60% 40% at 0% 35%, rgba(230,181,60,.07) 0%, transparent 60%),
+              linear-gradient(180deg, #080d18 0%, #070b14 40%, #0a1020 100%); }
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+.wrap { width: min(100% - 40px, var(--wrap)); margin-inline: auto; }
+.mono { font-family: var(--mono); font-size: 13px; letter-spacing: .02em; }
+.tag { font-family: var(--mono); font-size: 13px; color: var(--gold-1); letter-spacing: .04em; }
+.grad { background: linear-gradient(100deg, var(--gold-1) 0%, var(--gold-2) 50%, #ffcf6e 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.skip { position: absolute; left: -999px; } .skip:focus { left: 16px; top: 12px; z-index: 99; }
+h1, h2, h3 { font-family: var(--display); font-weight: 700; letter-spacing: -.025em; line-height: 1.04; margin: 0; }
+h2 { font-size: clamp(32px, 4.6vw, 56px); }
+h3 { font-size: 20px; letter-spacing: -.01em; line-height: 1.2; }
+p { margin: 0; }
+section { position: relative; padding: clamp(72px, 10vw, 128px) 0; }
+.head { display: grid; gap: 16px; max-width: 760px; margin-bottom: clamp(36px, 5vw, 56px); }
+.head p { color: var(--muted); font-size: 18px; max-width: 620px; }
+.head--split { max-width: none; grid-template-columns: 1.1fr .9fr; align-items: end; gap: 24px 64px; }
+@media (max-width: 860px) { .head--split { grid-template-columns: 1fr; } }
 
-  /* hero: two phones showing two of the model sites */
-  .hero__media { background: none; overflow: visible; border-radius: 0; }
-  .hero__media::after { display: none; }
-  .phones { padding-top: 64px; padding-bottom: 16px; }
-  .phones { position: relative; display: flex; justify-content: center; align-items: flex-end; gap: 0; min-height: 420px; }
-  .phone { width: min(46%, 250px); aspect-ratio: 390 / 780; border-radius: 34px; overflow: hidden; background: #0b1620;
-    box-shadow: inset 0 0 0 9px #0b1620, 0 24px 60px rgba(0,0,0,.35); position: relative; }
-  .phone img { position: absolute; inset: 9px; width: calc(100% - 18px); height: calc(100% - 18px); object-fit: cover; object-position: 50% 0; border-radius: 26px; }
-  .phone + .phone { margin-left: -6%; transform: translateY(-36px) rotate(3deg); }
-  .phone:first-child { transform: rotate(-3deg); }
+/* botões */
+.btn { --b: var(--gold); display: inline-flex; align-items: center; gap: 10px; padding: 15px 24px; border-radius: 999px;
+  font: 600 15px/1 var(--text); text-decoration: none; color: #1b2a3c; background: var(--b); border: 0; cursor: pointer;
+  box-shadow: 0 10px 30px rgba(230,181,60,.22), inset 0 1px 0 rgba(255,255,255,.45);
+  transition: transform .25s ease, box-shadow .25s ease, filter .25s ease; }
+.btn:hover { transform: translateY(-2px); filter: brightness(1.06); box-shadow: 0 16px 40px rgba(230,181,60,.32), inset 0 1px 0 rgba(255,255,255,.5); }
+.btn svg { width: 16px; height: 16px; transition: transform .25s ease; } .btn:hover svg { transform: translateX(3px); }
+.btn--ghost { --b: linear-gradient(160deg, rgba(255,255,255,.08), rgba(255,255,255,.02)); color: var(--ink);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.16); }
+.btn--ghost:hover { box-shadow: inset 0 0 0 1px rgba(246,217,138,.55); }
+.btn:focus-visible, a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--gold-1); outline-offset: 3px; }
 
-  /* the model cards */
-  .modelos { display: grid; gap: clamp(16px, 2.4vw, 28px); grid-template-columns: repeat(2, 1fr); }
-  @media (min-width: 900px) { .modelos { grid-template-columns: repeat(4, 1fr); } }
-  .modelo { display: flex; flex-direction: column; background: var(--p-bg); border: 1px solid rgba(30,42,56,.1); border-radius: var(--r-lg, 18px);
-    overflow: hidden; text-decoration: none; color: inherit; transition: transform .25s ease, box-shadow .25s ease; }
-  .modelo:hover, .modelo:focus-visible { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(30,42,56,.14); }
-  .modelo__tela { aspect-ratio: 390 / 560; overflow: hidden; background: var(--p-surface); }
-  .modelo__tela img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; display: block; }
-  .modelo__txt { padding: 16px 18px 18px; display: grid; gap: 4px; }
-  .modelo__tipo { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--p-muted); }
-  .modelo__nome { font-family: var(--font-display); font-size: 22px; line-height: 1.15; }
-  .modelo__ir { margin-top: 8px; font-size: 14px; font-weight: 600; color: var(--p-accent); }
-  /* the system sizes each section to one screen; these sections grow with their content instead */
-  main > #modelos, main > #como-funciona, main > #o-que-vem { height: auto !important; min-height: 0; }
-  main > #modelos > .wrap, main > #como-funciona > .wrap, main > #o-que-vem > .wrap { height: auto !important; }
-  main > #modelos > .wrap > *, main > #como-funciona > .wrap > *, main > #o-que-vem > .wrap > * { flex: none !important; min-height: auto !important; }
-  .modelo__tela { max-height: 46svh; }
-  .nota-modelos { margin-top: 18px; font-size: 14px; color: var(--p-muted); }
+/* menu */
+.nav { position: fixed; inset: 0 0 auto; z-index: 50; transition: background .3s ease, box-shadow .3s ease; }
+.nav.is-scrolled { background: linear-gradient(180deg, rgba(7,11,20,.92), rgba(7,11,20,.78)); backdrop-filter: blur(14px); box-shadow: 0 1px 0 var(--line); }
+.nav__bar { display: flex; align-items: center; gap: 28px; height: 72px; }
+.brand { display: inline-flex; align-items: baseline; gap: 2px; font: 800 22px/1 var(--display); letter-spacing: -.03em; text-decoration: none; }
+.brand b { font-weight: 800; } .brand span { font-weight: 500; color: var(--muted); }
+.brand i { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); display: inline-block; margin-left: 3px; box-shadow: 0 0 12px rgba(246,217,138,.8); }
+.nav__links { display: flex; gap: 26px; margin-left: auto; }
+.nav__links a { font-size: 14px; color: var(--muted); text-decoration: none; transition: color .2s; }
+.nav__links a:hover { color: var(--ink); }
+.nav .btn { padding: 11px 18px; font-size: 14px; }
+@media (max-width: 900px) { .nav__links { display: none; } .nav .btn { margin-left: auto; } }
+@media (max-width: 380px) { .nav .btn span { display: none; } }
 
-  /* what comes in the site */
-  .itens { display: grid; gap: 14px 28px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); list-style: none; padding: 0; margin: 0; }
-  .itens li { display: grid; grid-template-columns: 28px 1fr; gap: 10px; align-items: start; }
-  .itens li::before { content: "✓"; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #e6b53c; color: #1b3a5a; font-weight: 700; font-size: 14px; }
-  .itens b { display: block; }
-  .itens span { color: var(--p-muted); font-size: 15px; }
+/* capa */
+.hero { min-height: 100svh; display: flex; align-items: center; padding: 120px 0 72px; overflow: hidden; }
+#campo { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
+.hero::after { content: ""; position: absolute; inset: auto 0 0; height: 160px; z-index: 0; pointer-events: none;
+  background: linear-gradient(180deg, transparent, #070b14); }
+.hero__grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.05fr .95fr; gap: 48px; align-items: center; }
+@media (max-width: 960px) { .hero__grid { grid-template-columns: 1fr; gap: 56px; } }
+.hero h1 { font-size: clamp(44px, 6.6vw, 88px); line-height: .98; margin: 18px 0 22px; }
+.troca { display: grid; overflow: hidden; padding: .04em 0 .12em; margin: -.04em 0 -.12em; }
+.troca > span { grid-area: 1 / 1; white-space: nowrap; opacity: 0; transform: translateY(70%); filter: blur(6px);
+  transition: opacity .55s ease, transform .55s cubic-bezier(.2,.8,.2,1), filter .55s ease; }
+.troca > span.is-on { opacity: 1; transform: none; filter: none; transition-delay: .28s; }
+.troca > span.is-out { opacity: 0; transform: translateY(-70%); filter: blur(6px); }
+.hero__lead { font-size: clamp(17px, 1.6vw, 19px); color: var(--muted); max-width: 540px; }
+.hero__lead b { color: var(--ink); font-weight: 600; }
+.hero__ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.hero__note { margin-top: 26px; display: flex; align-items: center; gap: 10px; color: var(--dim); }
+.pulse { width: 8px; height: 8px; border-radius: 50%; background: radial-gradient(circle, #7dffb2, #20b866); box-shadow: 0 0 0 0 rgba(61,220,132,.6); animation: pulse 2s infinite; }
+@keyframes pulse { to { box-shadow: 0 0 0 10px rgba(61,220,132,0); } }
 
-  .garantia { display: grid; gap: 10px; padding: clamp(22px, 3vw, 36px); border-radius: var(--r-lg, 18px); background: #234b73; color: #f6f8fb; }
-  .garantia h3 { font-family: var(--font-display); font-weight: 400; font-size: clamp(24px, 3vw, 34px); margin: 0; }
-  .garantia h3 em { font-style: normal; color: #f0c964; }
-  .garantia p { color: #c3d0de; margin: 0; }
-  .garantia .btn { background: #e6b53c; color: #1b3a5a; border-color: #e6b53c; margin-top: 8px; }
-  .garantia .btn:hover { background: #f0c964; }
-  @media (max-width: 639px) { .phones { min-height: 340px; margin-top: 12px; } }
+/* mockup da capa: abas + computador + celular */
+.demo { position: relative; }
+.demo__tabs { display: inline-flex; gap: 4px; padding: 5px; border-radius: 999px; margin-bottom: 18px;
+  background: linear-gradient(160deg, rgba(255,255,255,.07), rgba(255,255,255,.02)); box-shadow: inset 0 0 0 1px var(--line); }
+.demo__tabs button { font: 500 13px/1 var(--text); color: var(--muted); padding: 10px 14px; border-radius: 999px; border: 0; cursor: pointer;
+  background: linear-gradient(transparent, transparent); transition: color .2s, background .3s; }
+.demo__tabs button[aria-selected="true"] { color: #1b2a3c; background: var(--gold); }
+.demo__stage { position: relative; aspect-ratio: 16 / 11.5; }
+.pc { position: absolute; inset: 0 12% 12% 0; border-radius: 14px; overflow: hidden;
+  background: linear-gradient(180deg, #1a2436, #0d1422); box-shadow: 0 40px 90px rgba(0,0,0,.55), inset 0 0 0 1px rgba(255,255,255,.1);
+  transform: perspective(1400px) rotateY(-9deg) rotateX(3deg); transform-origin: left center; transition: transform .8s cubic-bezier(.2,.8,.2,1); }
+.demo:hover .pc { transform: perspective(1400px) rotateY(-3deg) rotateX(1deg); }
+.pc__bar { display: flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; background: linear-gradient(180deg, #222e44, #182235); }
+.pc__bar i { width: 9px; height: 9px; border-radius: 50%; background: linear-gradient(#3a475e, #2a3549); }
+.pc__url { margin-left: 10px; padding: 3px 12px; border-radius: 6px; font: 400 11px/1.4 var(--mono); color: var(--muted); background: linear-gradient(#0f1726, #0c1320); }
+.pc__tela, .cel__tela { position: relative; }
+.pc__tela { height: calc(100% - 30px); }
+.pc__tela img, .cel__tela img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0;
+  opacity: 0; transform: scale(1.03); transition: opacity .6s ease, transform 1.2s ease; }
+.pc__tela img.is-on, .cel__tela img.is-on { opacity: 1; transform: none; }
+.cel { position: absolute; right: 0; bottom: 0; width: 31%; aspect-ratio: 390 / 800; border-radius: 26px; padding: 7px;
+  background: linear-gradient(160deg, #2a3850 0%, #0b1220 55%, #05080f 100%);
+  box-shadow: 0 30px 70px rgba(0,0,0,.6), inset 0 0 0 1px rgba(255,255,255,.12);
+  transform: rotate(4deg); transition: transform .8s cubic-bezier(.2,.8,.2,1); }
+.demo:hover .cel { transform: rotate(0deg) translateY(-10px) scale(1.04); }
+.cel__tela { height: 100%; border-radius: 20px; overflow: hidden; }
+.demo__chip { position: absolute; left: -8px; bottom: 4%; z-index: 3; display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-radius: 14px;
+  background: linear-gradient(160deg, rgba(30,44,68,.92), rgba(14,22,38,.92)); backdrop-filter: blur(10px); box-shadow: 0 18px 40px rgba(0,0,0,.4), inset 0 0 0 1px var(--line); font-size: 13px; }
+.demo__chip b { display: block; font-size: 14px; }
+.demo__chip small { color: var(--muted); }
+.wa { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: linear-gradient(135deg, #4be38a, #1fa85a); flex: none; }
+.wa svg { width: 18px; height: 18px; fill: #fff; }
+@media (max-width: 560px) { .demo__chip { left: 0; bottom: -6%; } .demo__tabs button { padding: 9px 10px; font-size: 12px; } }
 
-  /* ---------- bugs de altura: a capa e o rodapé crescem com o conteúdo em vez de vazar ---------- */
-  main > .hero { height: auto !important; min-height: 100svh; }
-  main > .hero > .wrap { height: auto !important; }
-  main > .hero { grid-template-rows: auto !important; }
-  .hero .hero__grid, .hero .hero__text { height: auto !important; min-height: 0 !important; }
-  .hero .hero__media, .hero .hero__text { flex: none !important; }
-  .hero .hero__media { height: auto !important; min-height: 0 !important; max-height: none !important; }
-  .phone { background: linear-gradient(160deg, #1b2a3a 0%, #0b1620 60%, #05090e 100%); }
-  .modelo__tela { background: linear-gradient(180deg, #eef3f9, #dfe7f1); }
-  footer.closing { height: auto !important; min-height: 0 !important; }
-  footer.closing > .wrap { height: auto !important; display: grid; gap: clamp(36px, 6vw, 72px); }
-  footer.closing .close__word { margin-top: clamp(24px, 4vw, 48px); white-space: nowrap; font-size: clamp(52px, 13vw, 200px); }
+/* faixa rolando */
+.faixa { padding: 22px 0; border-block: 1px solid var(--line); overflow: hidden; background: linear-gradient(90deg, rgba(230,181,60,.06), rgba(61,123,255,.06)); }
+.faixa__trilho { display: flex; gap: 48px; width: max-content; animation: corre 34s linear infinite; }
+.faixa span { font: 600 clamp(18px, 2vw, 24px)/1 var(--display); color: var(--muted); white-space: nowrap; display: inline-flex; align-items: center; gap: 48px; }
+.faixa span::after { content: "✦"; font-size: 14px; color: var(--gold-2); }
+@keyframes corre { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .faixa__trilho { animation: none; } }
 
-  /* ---------- sem cores sólidas: fundos, quadros, botões e marcas em degradê ---------- */
-  body { background: linear-gradient(180deg, #f8fafd 0%, #eef3f9 100%); }
-  main > section:not(.hero) { background: radial-gradient(ellipse at 90% 0%, rgba(230,181,60,.07) 0%, transparent 45%), linear-gradient(180deg, #f9fbfd 0%, #f0f4f9 100%); }
-  main > section.ground-surface { background: radial-gradient(ellipse at 10% 100%, rgba(35,75,115,.08) 0%, transparent 50%), linear-gradient(160deg, #eef3f9 0%, #e2eaf3 100%); }
-  .nav, .nav--tone { background: linear-gradient(90deg, #1f4569 0%, #2b5781 60%, #34628e 100%) !important; }
-  footer.closing.ground-inverse { background: radial-gradient(ellipse at 85% 15%, rgba(230,181,60,.14) 0%, transparent 55%), linear-gradient(160deg, #1d3f62 0%, #234b73 45%, #2f5c87 100%); }
-  .btn--primary { background: linear-gradient(135deg, #2f5c87 0%, #1d3f62 100%); border-color: transparent; color: #fff; }
-  .nav .btn--primary, .ground-inverse .btn--primary, .garantia .btn {
-    background: linear-gradient(135deg, #f3cf6d 0%, #e6b53c 50%, #d39a22 100%); border-color: transparent; color: #1b3a5a; }
-  .btn--primary { transition: filter .2s ease, transform .2s ease, box-shadow .2s ease; }
-  .btn--primary:hover { filter: brightness(1.06); transform: translateY(-1px); box-shadow: 0 8px 22px rgba(0,0,0,.18); }
-  .section-head h2::before { background: linear-gradient(90deg, #e6b53c, #f3cf6d); }
-  .hero__kicker .dot { background: radial-gradient(circle at 35% 35%, #f6d98a, #d39a22); }
-  .modelo { background: linear-gradient(180deg, #ffffff 0%, #f3f6fa 100%); }
-  .garantia { background: radial-gradient(ellipse at 100% 0%, rgba(230,181,60,.22) 0%, transparent 55%), linear-gradient(150deg, #1d3f62 0%, #2f5c87 100%); box-shadow: 0 18px 40px rgba(29,63,98,.25); }
-  .itens li::before { background: linear-gradient(135deg, #f3cf6d 0%, #d39a22 100%); }
-  .logo-tile { background: linear-gradient(180deg, #ffffff 0%, #eef2f7 100%); }
+/* números */
+.nums { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+@media (max-width: 860px) { .nums { grid-template-columns: repeat(2, 1fr); } }
+.num { padding: 26px 24px; border-radius: var(--r); background: var(--card); box-shadow: inset 0 0 0 1px var(--line); }
+.num b { display: block; font: 700 clamp(36px, 4.4vw, 52px)/1 var(--display); letter-spacing: -.03em; margin-bottom: 10px; }
+.num span { color: var(--muted); font-size: 15px; }
 
-  /* ---------- celulares da capa: o que está sob o mouse vem para a frente ---------- */
-  .phone { cursor: pointer; transition: transform .55s cubic-bezier(.2,.8,.2,1), filter .45s ease, box-shadow .45s ease, opacity .45s ease; will-change: transform; }
-  .phone:first-child { z-index: 1; }
-  .phone + .phone { z-index: 2; }
-  .phone::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
-    background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.18) 48%, transparent 66%); background-size: 250% 100%;
-    background-position: 120% 0; transition: background-position .9s ease; }
-  .phones .phone.is-on { z-index: 3; filter: none; opacity: 1;
-    box-shadow: inset 0 0 0 9px #0b1620, 0 0 0 2px rgba(243,207,109,.7), 0 34px 80px rgba(0,0,0,.45); }
-  .phones .phone.is-on::after { background-position: -40% 0; }
-  .phones .phone:first-child.is-on { transform: translateY(-14px) rotate(0deg) scale(1.08); }
-  .phones .phone + .phone.is-on { transform: translateY(-50px) rotate(0deg) scale(1.08); }
-  .phones.tem-foco .phone:not(.is-on) { filter: saturate(.6) brightness(.78); opacity: .9; }
-  .phones.tem-foco .phone:first-child:not(.is-on) { transform: rotate(-6deg) translateX(-14px) scale(.94); }
-  .phones.tem-foco .phone + .phone:not(.is-on) { transform: translateY(-30px) rotate(6deg) translateX(14px) scale(.94); }
-  @media (prefers-reduced-motion: reduce) { .phone, .phone::after { transition: none; } }
+/* antes x depois */
+.ad { display: grid; gap: 14px; }
+.ad__linha { display: grid; grid-template-columns: 1fr 56px 1fr; align-items: stretch; gap: 0; }
+.ad__lado { padding: 22px 24px; border-radius: var(--r); box-shadow: inset 0 0 0 1px var(--line); }
+.ad__lado small { display: block; font: 500 12px/1 var(--mono); letter-spacing: .08em; margin-bottom: 10px; }
+.ad__lado b { display: block; font: 700 19px/1.25 var(--display); margin-bottom: 6px; }
+.ad__lado p { color: var(--muted); font-size: 15px; }
+.ad__antes { background: linear-gradient(160deg, rgba(255,110,110,.06), rgba(255,255,255,.015)); }
+.ad__antes small { color: #ff9c9c; }
+.ad__depois { background: linear-gradient(160deg, rgba(230,181,60,.12), rgba(61,123,255,.06)); box-shadow: inset 0 0 0 1px rgba(246,217,138,.28); }
+.ad__depois small { color: var(--gold-1); }
+.ad__seta { display: grid; place-items: center; color: var(--gold-2); font-size: 22px; }
+@media (max-width: 720px) { .ad__linha { grid-template-columns: 1fr; } .ad__seta { transform: rotate(90deg); height: 36px; } }
+
+/* vitrine de modelos */
+.vitrine { display: grid; gap: clamp(64px, 9vw, 120px); }
+.proj { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(28px, 5vw, 72px); align-items: center; }
+.proj:nth-child(even) .proj__midia { order: 2; }
+@media (max-width: 900px) { .proj { grid-template-columns: 1fr; } .proj:nth-child(even) .proj__midia { order: 0; } }
+.proj__midia { position: relative; display: block; text-decoration: none; padding: 0 10% 8% 0; }
+.proj__midia .pc { position: relative; inset: auto; aspect-ratio: 16 / 10.6; transform: none; }
+.proj__midia .pc__tela img { opacity: 1; transform: none; transition: transform 1.2s ease; }
+.proj__midia:hover .pc__tela img { transform: scale(1.03); }
+.proj__midia .cel { width: 24%; right: 0; bottom: 0; transform: rotate(3deg); }
+.proj__midia:hover .cel { transform: rotate(0) translateY(-8px); }
+.proj__midia .cel__tela img { opacity: 1; transform: none; }
+.proj__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-bottom: 18px; }
+.selo { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; font: 500 12px/1 var(--mono);
+  background: linear-gradient(160deg, rgba(255,255,255,.08), rgba(255,255,255,.02)); box-shadow: inset 0 0 0 1px var(--line); color: var(--muted); }
+.selo i { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
+.proj h3 { font-size: clamp(32px, 4vw, 48px); letter-spacing: -.03em; margin-bottom: 8px; }
+.proj__sub { font: 500 13px/1.5 var(--mono); color: var(--blue-1); margin-bottom: 18px; }
+.proj__txt { color: var(--muted); font-size: 17px; margin-bottom: 22px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; padding: 0; list-style: none; }
+.chips li { padding: 8px 12px; border-radius: 10px; font-size: 13px; color: #cfd9e8;
+  background: linear-gradient(160deg, rgba(61,123,255,.14), rgba(61,123,255,.04)); box-shadow: inset 0 0 0 1px rgba(127,178,255,.16); }
+.proj__btns { display: flex; flex-wrap: wrap; gap: 10px; }
+.aviso { margin-top: 40px; padding: 16px 20px; border-radius: 14px; color: var(--dim); font-size: 14px;
+  background: linear-gradient(160deg, rgba(255,255,255,.04), rgba(255,255,255,.01)); box-shadow: inset 0 0 0 1px var(--line); border-left: 2px solid transparent;
+  border-image: var(--gold) 1; }
+
+/* processo */
+.passos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; counter-reset: p; }
+@media (max-width: 960px) { .passos { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .passos { grid-template-columns: 1fr; } }
+.passo { position: relative; padding: 28px 24px 26px; border-radius: var(--r); background: var(--card); box-shadow: inset 0 0 0 1px var(--line);
+  transition: transform .35s ease, box-shadow .35s ease; }
+.passo:hover { transform: translateY(-6px); box-shadow: inset 0 0 0 1px rgba(246,217,138,.45), 0 24px 50px rgba(0,0,0,.35); }
+.passo__n { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; margin-bottom: 22px;
+  font: 600 15px/1 var(--mono); color: #1b2a3c; background: var(--gold); box-shadow: 0 8px 20px rgba(230,181,60,.25); }
+.passo h3 { margin-bottom: 10px; }
+.passo p { color: var(--muted); font-size: 15px; }
+
+/* o que vem */
+.inclui { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(28px, 5vw, 64px); align-items: start; }
+@media (max-width: 900px) { .inclui { grid-template-columns: 1fr; } }
+.lista { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; padding: 0; margin: 0; list-style: none; }
+@media (max-width: 560px) { .lista { grid-template-columns: 1fr; } }
+.lista li { display: grid; grid-template-columns: 30px 1fr; gap: 12px; padding: 18px; border-radius: 14px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line); }
+.lista li::before { content: "✓"; width: 28px; height: 28px; border-radius: 9px; display: grid; place-items: center; font-weight: 700; font-size: 14px; color: #1b2a3c; background: var(--gold); }
+.lista b { display: block; font-size: 15px; margin-bottom: 2px; }
+.lista span { color: var(--muted); font-size: 14px; line-height: 1.45; }
+@media (min-width: 901px) { .garantia { position: sticky; top: 100px; } }
+.garantia { padding: clamp(28px, 4vw, 40px); border-radius: 22px; overflow: hidden;
+  background: radial-gradient(ellipse at 100% 0%, rgba(230,181,60,.28) 0%, transparent 55%), linear-gradient(150deg, #1d3f62 0%, #142a47 55%, #0f1d33 100%);
+  box-shadow: 0 30px 70px rgba(0,0,0,.4), inset 0 0 0 1px rgba(246,217,138,.25); }
+.garantia h3 { font-size: clamp(28px, 3.2vw, 38px); letter-spacing: -.03em; margin: 14px 0 14px; }
+.garantia p { color: #c3d0de; margin-bottom: 26px; }
+
+/* perguntas */
+.faq { display: grid; gap: 10px; max-width: 860px; }
+.faq details { border-radius: 14px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line); transition: box-shadow .3s; }
+.faq details[open] { box-shadow: inset 0 0 0 1px rgba(246,217,138,.35); }
+.faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: 16px; align-items: center; padding: 20px 22px; font: 600 17px/1.35 var(--text); }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font: 400 20px/1 var(--text);
+  color: var(--gold-1); background: linear-gradient(160deg, rgba(255,255,255,.08), rgba(255,255,255,.02)); transition: transform .3s; }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq details p { padding: 0 22px 22px; color: var(--muted); max-width: 720px; }
+
+/* chamada final e rodapé */
+.final { text-align: center; overflow: hidden; }
+.final__caixa { position: relative; padding: clamp(48px, 8vw, 96px) clamp(20px, 5vw, 64px); border-radius: 28px; overflow: hidden;
+  background: radial-gradient(ellipse at 50% 0%, rgba(230,181,60,.25) 0%, transparent 60%), radial-gradient(ellipse at 0% 100%, rgba(61,123,255,.25) 0%, transparent 55%), linear-gradient(160deg, #13233d 0%, #0b1426 100%);
+  box-shadow: inset 0 0 0 1px rgba(246,217,138,.22), 0 40px 90px rgba(0,0,0,.45); }
+.final h2 { font-size: clamp(36px, 5.6vw, 72px); max-width: 900px; margin: 16px auto 18px; }
+.final p { color: #c3d0de; font-size: 18px; max-width: 560px; margin: 0 auto 32px; }
+footer.closing { padding: 48px 0 40px; border-top: 1px solid var(--line); margin-top: clamp(64px, 8vw, 96px); background: linear-gradient(180deg, rgba(255,255,255,.015), transparent); }
+.rodape { display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: flex-start; justify-content: space-between; }
+.rodape p { color: var(--dim); font-size: 14px; max-width: 340px; margin-top: 10px; }
+.rodape nav { display: flex; flex-wrap: wrap; gap: 12px 28px; }
+.rodape nav a { color: var(--muted); font-size: 14px; text-decoration: none; } .rodape nav a:hover { color: var(--ink); }
+.rodape__legal { margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--dim); font-size: 13px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+
+/* WhatsApp flutuante */
+.zap { position: fixed; right: 18px; bottom: 18px; z-index: 60; width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center;
+  background: linear-gradient(135deg, #4be38a, #1c9e54); box-shadow: 0 14px 34px rgba(31,168,90,.45); transition: transform .25s ease; }
+.zap:hover { transform: scale(1.08); }
+.zap svg { width: 28px; height: 28px; fill: #fff; }
+
+/* aparecer ao rolar */
+.rv { opacity: 0; transform: translateY(28px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.8,.2,1); transition-delay: var(--d, 0s); }
+.rv.is-in { opacity: 1; transform: none; }
+.no-js .rv { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; transition: none; } .troca > span, .pc, .cel { transition: none; } }
 </style>
 </head>
-<body>
-<!-- Luvi Sites: a página de vendas dos sites para pequenos negócios, no mesmo sistema visual do luvibi.com.br.
-     Os modelos são negócios fictícios gerados por _ferramentas/gerar_modelos.py; os prints vêm de _ferramentas/prints_modelos.py. -->
+<body class="no-js">
+<script>document.body.classList.remove('no-js')</script>
+<a class="skip" href="#top">Ir para o conteúdo</a>
 
-<header class="nav nav--centre nav--tone">
+<header class="nav" id="nav">
   <div class="wrap nav__bar">
-    <a class="skip-link" href="#top">Ir para o conteúdo</a>
-    <a class="nav__logo logo-tile" href="/" aria-label="LUVI, início"><img class="brand-logo" src="img/luvi-logo-s.png" alt="LUVI" width="200" height="99"></a>
+    <a class="brand" href="#top" aria-label="Luvi Sites, início"><b>luvi</b><span>sites</span><i aria-hidden="true"></i></a>
     <nav class="nav__links" aria-label="Principal">
-      <div class="nav__item"><a class="nav__link" href="#modelos">Modelos</a></div>
-      <div class="nav__item"><a class="nav__link" href="#como-funciona">Como funciona</a></div>
-      <div class="nav__item"><a class="nav__link" href="#o-que-vem">O que vem</a></div>
-      <div class="nav__item"><a class="nav__link" href="/">Dashboards</a></div>
+      <a href="#modelos">Modelos</a>
+      <a href="#processo">Como funciona</a>
+      <a href="#inclui">O que vem</a>
+      <a href="#duvidas">Dúvidas</a>
+      <a href="/">Dashboards</a>
     </nav>
-    <div class="nav__actions">
-      <a class="btn btn--primary" href="https://wa.me/554988746675?text=Oi%2C%20vim%20pelo%20site%20da%20Luvi%20Sites%20e%20quero%20saber%20mais" target="_blank" rel="noopener">Chamar no WhatsApp</a>
-    </div>
-    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
-      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-    </button>
+    <a class="btn" href="https://wa.me/554988746675?text=Oi%2C%20vim%20pelo%20site%20da%20Luvi%20Sites%20e%20quero%20saber%20mais" target="_blank" rel="noopener"><span>Chamar no WhatsApp</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
   </div>
 </header>
 
 <main id="top">
-  <section class="hero hero--split ground-inverse" data-enter aria-labelledby="hero-h">
-    <div class="wrap"><div class="hero-text grid hero__grid">
-      <div class="hero__text span-5">
-        <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>Luvi Sites · sites para pequenos negócios</p>
-        <h1 id="hero-h">Seu negócio com site, <em>pronto</em> antes de você pagar</h1>
-        <p class="hero__lead">Montamos o site do seu salão, barbearia, clínica ou escritório com as suas fotos, serviços e horários. Você vê no celular e só fecha se gostar.</p>
-        <div class="btn-row">
-          <a class="btn btn--primary" href="https://wa.me/554988746675?text=Oi%2C%20vim%20pelo%20site%20da%20Luvi%20Sites%20e%20quero%20um%20site%20para%20o%20meu%20neg%C3%B3cio" target="_blank" rel="noopener">Quero o meu site<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-          <a class="btn btn--secondary" href="#modelos">Ver modelos</a>
+  <!-- CAPA -->
+  <section class="hero" aria-labelledby="hero-h">
+    <canvas id="campo" aria-hidden="true"></canvas>
+    <div class="wrap hero__grid">
+      <div>
+        <p class="tag rv">// sites para pequenos negócios · santa catarina</p>
+        <h1 id="hero-h" class="rv" style="--d:.08s">Site pronto para
+          <span class="troca"><span class="grad is-on">salões</span><span class="grad" aria-hidden="true">barbearias</span><span class="grad" aria-hidden="true">clínicas</span><span class="grad" aria-hidden="true">escritórios</span><span class="grad" aria-hidden="true">lojas</span></span>
+          antes de você pagar.</h1>
+        <p class="hero__lead rv" style="--d:.16s">Montamos o site do seu negócio com <b>as suas fotos, serviços e horários</b>. Você abre no celular, mostra pra quem quiser e só fecha se gostar.</p>
+        <div class="hero__ctas rv" style="--d:.24s">
+          <a class="btn" href="https://wa.me/554988746675?text=Oi%2C%20quero%20ver%20uma%20pr%C3%A9via%20do%20site%20do%20meu%20neg%C3%B3cio" target="_blank" rel="noopener">Quero minha prévia grátis<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+          <a class="btn btn--ghost" href="#modelos">Ver modelos</a>
         </div>
+        <p class="hero__note mono rv" style="--d:.32s"><span class="pulse" aria-hidden="true"></span>prévia em até 24 horas, pelo WhatsApp</p>
       </div>
-      <div class="hero__media span-7 start-6">
-        <div class="phones">
-          <div class="phone"><img src="img/modelos/barbearia-navalha-de-ouro.jpg" alt="" width="780" height="1560" fetchpriority="high"></div>
-          <div class="phone"><img src="img/modelos/olhar-lash-studio.jpg" alt="" width="780" height="1560"></div>
+
+      <div class="demo rv" style="--d:.2s">
+        <div class="demo__tabs" role="tablist" aria-label="Escolha um modelo para ver">
+          <button role="tab" aria-selected="true" data-i="0">Barbearia</button>
+          <button role="tab" aria-selected="false" data-i="1">Salão</button>
+          <button role="tab" aria-selected="false" data-i="2">Manicure</button>
+          <button role="tab" aria-selected="false" data-i="3">Lash</button>
         </div>
-      </div>
-    </div></div>
-  </section>
-
-  <section class="section ground-surface" id="modelos" aria-labelledby="modelos-h">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="modelos-h">Modelos para você abrir no celular</h2>
-        <p>Cada site é montado com a cara do negócio: cores, fotos e serviços de quem contrata. Toque para abrir.</p>
-      </div>
-      <div class="modelos">
-        <a class="modelo" href="/sites-modelo/barbearia-navalha-de-ouro" target="_blank" rel="noopener">
-          <div class="modelo__tela"><img src="img/modelos/barbearia-navalha-de-ouro.jpg" alt="Site-modelo de barbearia, com capa escura e foto de corte na navalha" width="780" height="1560" loading="lazy"></div>
-          <div class="modelo__txt"><span class="modelo__tipo">Barbearia</span><span class="modelo__nome">Navalha de Ouro</span><span class="modelo__ir">Abrir modelo →</span></div>
-        </a>
-        <a class="modelo" href="/sites-modelo/studio-bella-cabelos" target="_blank" rel="noopener">
-          <div class="modelo__tela"><img src="img/modelos/studio-bella-cabelos.jpg" alt="Site-modelo de salão de beleza" width="780" height="1560" loading="lazy"></div>
-          <div class="modelo__txt"><span class="modelo__tipo">Salão de beleza</span><span class="modelo__nome">Studio Bella</span><span class="modelo__ir">Abrir modelo →</span></div>
-        </a>
-        <a class="modelo" href="/sites-modelo/unhas-da-clara" target="_blank" rel="noopener">
-          <div class="modelo__tela"><img src="img/modelos/unhas-da-clara.jpg" alt="Site-modelo de manicure e nail designer" width="780" height="1560" loading="lazy"></div>
-          <div class="modelo__txt"><span class="modelo__tipo">Manicure</span><span class="modelo__nome">Unhas da Clara</span><span class="modelo__ir">Abrir modelo →</span></div>
-        </a>
-        <a class="modelo" href="/sites-modelo/olhar-lash-studio" target="_blank" rel="noopener">
-          <div class="modelo__tela"><img src="img/modelos/olhar-lash-studio.jpg" alt="Site-modelo de lash designer, em tons claros" width="780" height="1560" loading="lazy"></div>
-          <div class="modelo__txt"><span class="modelo__tipo">Lash designer</span><span class="modelo__nome">Olhar Lash Studio</span><span class="modelo__ir">Abrir modelo →</span></div>
-        </a>
-      </div>
-      <p class="nota-modelos">Os modelos são negócios fictícios, com fotos ilustrativas. No seu site entram as suas fotos e as suas informações.</p>
-    </div>
-  </section>
-
-  <section class="section" id="como-funciona" style="--hm: 2" aria-labelledby="como-h">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="como-h">Como funciona</h2>
-        <p>Sem reunião, sem formulário comprido. Tudo pelo WhatsApp.</p>
-      </div>
-      <div class="grid grid--top fill">
-        <ul class="rows span-7">
-          <li><span class="rows__name">Você chama no WhatsApp</span><p>Me conta o nome do negócio e onde ele aparece no Google ou no Instagram.</p><span class="rows__value">1</span></li>
-          <li><span class="rows__name">Eu monto a prévia</span><p>Com as suas fotos, serviços, horário, endereço e botão de agendar. Em até 24 horas.</p><span class="rows__value">2</span></li>
-          <li><span class="rows__name">Você vê no celular</span><p>Abre o link, mostra pra quem quiser e pede os ajustes que achar necessários.</p><span class="rows__value">3</span></li>
-          <li><span class="rows__name">Gostou, fecha</span><p>Só então você paga, por Pix. O site é seu, e as atualizações de informação estão incluídas.</p><span class="rows__value">4</span></li>
-        </ul>
-        <div class="span-5 start-8">
-          <div class="garantia">
-            <h3>Você vê <em>antes</em> de pagar</h3>
-            <p>Não gostou da prévia? Tudo bem, não custa nada. Preço fixo, combinado antes, sem mensalidade escondida.</p>
-            <p><a class="btn btn--primary" href="https://wa.me/554988746675?text=Oi%2C%20quero%20ver%20uma%20pr%C3%A9via%20do%20site%20do%20meu%20neg%C3%B3cio" target="_blank" rel="noopener">Pedir minha prévia</a></p>
+        <div class="demo__stage">
+          <div class="pc">
+            <div class="pc__bar"><i></i><i></i><i></i><span class="pc__url" id="demo-url">navalhadeouro.com.br</span></div>
+            <div class="pc__tela">
+              <img class="is-on" src="img/modelos/barbearia-navalha-de-ouro-pc.jpg" alt="Site-modelo de barbearia no computador" width="1600" height="1000" fetchpriority="high">
+              <img src="img/modelos/studio-bella-cabelos-pc.jpg" alt="Site-modelo de salão no computador" width="1600" height="1000" loading="lazy">
+              <img src="img/modelos/unhas-da-clara-pc.jpg" alt="Site-modelo de manicure no computador" width="1600" height="1000" loading="lazy">
+              <img src="img/modelos/olhar-lash-studio-pc.jpg" alt="Site-modelo de lash designer no computador" width="1600" height="1000" loading="lazy">
+            </div>
+          </div>
+          <div class="cel">
+            <div class="cel__tela">
+              <img class="is-on" src="img/modelos/barbearia-navalha-de-ouro.jpg" alt="" width="780" height="1560">
+              <img src="img/modelos/studio-bella-cabelos.jpg" alt="" width="780" height="1560" loading="lazy">
+              <img src="img/modelos/unhas-da-clara.jpg" alt="" width="780" height="1560" loading="lazy">
+              <img src="img/modelos/olhar-lash-studio.jpg" alt="" width="780" height="1560" loading="lazy">
+            </div>
+          </div>
+          <div class="demo__chip" aria-hidden="true">
+            <span class="wa"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.1.3.6 1.1 1.4 1.8 1 .9 1.8 1.1 2 1.2.3.1.4.1.6-.1l.8-1c.2-.2.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.8-.1 1.5Z"/></svg></span>
+            <span><b>Novo agendamento</b><small>chegou pelo botão do site</small></span>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section ground-surface" id="o-que-vem" aria-labelledby="vem-h">
+  <div class="faixa" aria-hidden="true">
+    <div class="faixa__trilho">
+      <span>Mais clientes</span><span>Aparece no Google</span><span>Botão de WhatsApp</span><span>Feito para o celular</span><span>Trabalha 24 horas</span><span>Mais confiança</span>
+      <span>Mais clientes</span><span>Aparece no Google</span><span>Botão de WhatsApp</span><span>Feito para o celular</span><span>Trabalha 24 horas</span><span>Mais confiança</span>
+    </div>
+  </div>
+
+  <!-- NÚMEROS -->
+  <section aria-labelledby="por-que-h">
     <div class="wrap">
-      <div class="section-head">
-        <h2 id="vem-h">O que vem no site</h2>
-        <p>O que o seu cliente procura antes de marcar um horário.</p>
+      <div class="head head--split">
+        <div><p class="tag rv">// por que ter um site?</p><h2 id="por-que-h" class="rv" style="--d:.08s">Quem procura no Google quer ver <span class="grad">antes de marcar</span>.</h2></div>
+        <p class="rv" style="--d:.16s">O Instagram mostra o seu trabalho. O site mostra que o seu negócio é sério: serviços, preços, horário, endereço e um botão que leva direto para a sua conversa.</p>
       </div>
-      <ul class="itens">
-        <li><div><b>Botão de agendar pelo WhatsApp</b><span>O cliente toca e a conversa já abre com você.</span></div></li>
-        <li><div><b>Fotos do seu trabalho</b><span>Galeria com os seus cortes, unhas, procedimentos ou ambiente.</span></div></li>
-        <li><div><b>Serviços e horários</b><span>Tudo à vista, sem o cliente precisar perguntar.</span></div></li>
-        <li><div><b>Mapa e "como chegar"</b><span>Um toque e o GPS leva até a sua porta.</span></div></li>
-        <li><div><b>Feito para o celular</b><span>Abre rápido no celular, que é onde o seu cliente está.</span></div></li>
-        <li><div><b>Aparece bonito no WhatsApp</b><span>O link mostra foto e nome quando você compartilha.</span></div></li>
-      </ul>
+      <div class="nums">
+        <div class="num rv"><b class="grad">24h</b><span>para receber a prévia do seu site</span></div>
+        <div class="num rv" style="--d:.08s"><b class="grad">R$ 0</b><span>antes de você aprovar a prévia</span></div>
+        <div class="num rv" style="--d:.16s"><b class="grad">1 toque</b><span>do site até a sua conversa no WhatsApp</span></div>
+        <div class="num rv" style="--d:.24s"><b class="grad">100%</b><span>pensado para abrir bem no celular</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ANTES E DEPOIS -->
+  <section aria-labelledby="ad-h">
+    <div class="wrap">
+      <div class="head"><p class="tag rv">// antes e depois</p><h2 id="ad-h" class="rv" style="--d:.08s">Do improviso para uma presença que <span class="grad">trabalha por você</span>.</h2></div>
+      <div class="ad">
+        <div class="ad__linha rv">
+          <div class="ad__lado ad__antes"><small>ANTES</small><b>Só o Instagram</b><p>Informações espalhadas em posts e destaques, difíceis de achar.</p></div>
+          <div class="ad__seta" aria-hidden="true">→</div>
+          <div class="ad__lado ad__depois"><small>DEPOIS</small><b>Um endereço só seu</b><p>Serviços, fotos, horário e contato organizados em uma página.</p></div>
+        </div>
+        <div class="ad__linha rv">
+          <div class="ad__lado ad__antes"><small>ANTES</small><b>Responder a mesma coisa</b><p>"Qual o endereço?", "Abre sábado?", "Quanto custa?" o dia inteiro.</p></div>
+          <div class="ad__seta" aria-hidden="true">→</div>
+          <div class="ad__lado ad__depois"><small>DEPOIS</small><b>O site responde primeiro</b><p>O cliente chega na conversa já sabendo o que quer.</p></div>
+        </div>
+        <div class="ad__linha rv">
+          <div class="ad__lado ad__antes"><small>ANTES</small><b>Perder quem procura à noite</b><p>Sem resposta, o cliente vai para o concorrente que aparece primeiro.</p></div>
+          <div class="ad__seta" aria-hidden="true">→</div>
+          <div class="ad__lado ad__depois"><small>DEPOIS</small><b>Aberto 24 horas</b><p>O site informa e leva o cliente até você a qualquer hora.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODELOS -->
+  <section id="modelos" aria-labelledby="modelos-h">
+    <div class="wrap">
+      <div class="head head--split">
+        <div><p class="tag rv">/modelos</p><h2 id="modelos-h" class="rv" style="--d:.08s">Cada site com a <span class="grad">cara do negócio</span>.</h2></div>
+        <p class="rv" style="--d:.16s">Cores, fontes, fotos e textos mudam para cada cliente. Abra os modelos no celular e veja como o seu poderia ficar.</p>
+      </div>
+
+      <div class="vitrine">
+        <article class="proj">
+          <a class="proj__midia rv" href="/sites-modelo/barbearia-navalha-de-ouro" target="_blank" rel="noopener" aria-label="Abrir o modelo Barbearia Navalha de Ouro">
+            <div class="pc"><div class="pc__bar"><i></i><i></i><i></i><span class="pc__url">navalhadeouro.com.br</span></div><div class="pc__tela"><img src="img/modelos/barbearia-navalha-de-ouro-pc.jpg" alt="" width="1600" height="1000" loading="lazy"></div></div>
+            <div class="cel"><div class="cel__tela"><img src="img/modelos/barbearia-navalha-de-ouro.jpg" alt="" width="780" height="1560" loading="lazy"></div></div>
+          </a>
+          <div class="rv" style="--d:.1s">
+            <div class="proj__meta"><span class="selo"><i></i>Modelo</span><span class="mono" style="color:var(--dim)">01 · Beleza masculina</span></div>
+            <h3>Barbearia</h3>
+            <p class="proj__sub">Barbearia Navalha de Ouro · site de agendamento</p>
+            <p class="proj__txt">Visual escuro e marcante, com os cortes em destaque e o botão de agendar sempre à mão.</p>
+            <ul class="chips"><li>Agendar pelo WhatsApp</li><li>Aberto agora, pelo horário</li><li>Lista de serviços</li><li>Galeria de cortes</li><li>Perguntas frequentes</li><li>Como chegar</li></ul>
+            <div class="proj__btns"><a class="btn" href="https://wa.me/554988746675?text=Oi%2C%20quero%20um%20site%20como%20o%20modelo%20da%20barbearia" target="_blank" rel="noopener">Quero um assim<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a><a class="btn btn--ghost" href="/sites-modelo/barbearia-navalha-de-ouro" target="_blank" rel="noopener">Ver modelo ↗</a></div>
+          </div>
+        </article>
+
+        <article class="proj">
+          <a class="proj__midia rv" href="/sites-modelo/studio-bella-cabelos" target="_blank" rel="noopener" aria-label="Abrir o modelo Studio Bella Cabelos">
+            <div class="pc"><div class="pc__bar"><i></i><i></i><i></i><span class="pc__url">studiobella.com.br</span></div><div class="pc__tela"><img src="img/modelos/studio-bella-cabelos-pc.jpg" alt="" width="1600" height="1000" loading="lazy"></div></div>
+            <div class="cel"><div class="cel__tela"><img src="img/modelos/studio-bella-cabelos.jpg" alt="" width="780" height="1560" loading="lazy"></div></div>
+          </a>
+          <div class="rv" style="--d:.1s">
+            <div class="proj__meta"><span class="selo"><i></i>Modelo</span><span class="mono" style="color:var(--dim)">02 · Beleza</span></div>
+            <h3>Salão de beleza</h3>
+            <p class="proj__sub">Studio Bella Cabelos · site institucional</p>
+            <p class="proj__txt">Tons claros e delicados, com a assinatura do salão e os serviços explicados sem complicação.</p>
+            <ul class="chips"><li>Agendar pelo WhatsApp</li><li>Aberto agora, pelo horário</li><li>Lista de serviços</li><li>Fotos do salão</li><li>Perguntas frequentes</li><li>Como chegar</li></ul>
+            <div class="proj__btns"><a class="btn" href="https://wa.me/554988746675?text=Oi%2C%20quero%20um%20site%20como%20o%20modelo%20do%20sal%C3%A3o" target="_blank" rel="noopener">Quero um assim<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a><a class="btn btn--ghost" href="/sites-modelo/studio-bella-cabelos" target="_blank" rel="noopener">Ver modelo ↗</a></div>
+          </div>
+        </article>
+
+        <article class="proj">
+          <a class="proj__midia rv" href="/sites-modelo/unhas-da-clara" target="_blank" rel="noopener" aria-label="Abrir o modelo Unhas da Clara">
+            <div class="pc"><div class="pc__bar"><i></i><i></i><i></i><span class="pc__url">unhasdaclara.com.br</span></div><div class="pc__tela"><img src="img/modelos/unhas-da-clara-pc.jpg" alt="" width="1600" height="1000" loading="lazy"></div></div>
+            <div class="cel"><div class="cel__tela"><img src="img/modelos/unhas-da-clara.jpg" alt="" width="780" height="1560" loading="lazy"></div></div>
+          </a>
+          <div class="rv" style="--d:.1s">
+            <div class="proj__meta"><span class="selo"><i></i>Modelo</span><span class="mono" style="color:var(--dim)">03 · Unhas</span></div>
+            <h3>Manicure</h3>
+            <p class="proj__sub">Unhas da Clara · site de nail designer</p>
+            <p class="proj__txt">Rosa e leve, com as técnicas que a profissional faz e as fotos das unhas como vitrine.</p>
+            <ul class="chips"><li>Agendar pelo WhatsApp</li><li>Aberto agora, pelo horário</li><li>Técnicas oferecidas</li><li>Galeria de trabalhos</li><li>Perguntas frequentes</li><li>Como chegar</li></ul>
+            <div class="proj__btns"><a class="btn" href="https://wa.me/554988746675?text=Oi%2C%20quero%20um%20site%20como%20o%20modelo%20da%20manicure" target="_blank" rel="noopener">Quero um assim<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a><a class="btn btn--ghost" href="/sites-modelo/unhas-da-clara" target="_blank" rel="noopener">Ver modelo ↗</a></div>
+          </div>
+        </article>
+
+        <article class="proj">
+          <a class="proj__midia rv" href="/sites-modelo/olhar-lash-studio" target="_blank" rel="noopener" aria-label="Abrir o modelo Olhar Lash Studio">
+            <div class="pc"><div class="pc__bar"><i></i><i></i><i></i><span class="pc__url">olharlash.com.br</span></div><div class="pc__tela"><img src="img/modelos/olhar-lash-studio-pc.jpg" alt="" width="1600" height="1000" loading="lazy"></div></div>
+            <div class="cel"><div class="cel__tela"><img src="img/modelos/olhar-lash-studio.jpg" alt="" width="780" height="1560" loading="lazy"></div></div>
+          </a>
+          <div class="rv" style="--d:.1s">
+            <div class="proj__meta"><span class="selo"><i></i>Modelo</span><span class="mono" style="color:var(--dim)">04 · Estética</span></div>
+            <h3>Lash designer</h3>
+            <p class="proj__sub">Olhar Lash Studio · site de estúdio</p>
+            <p class="proj__txt">Elegante e editorial, para um estúdio que atende com hora marcada e quer passar sofisticação.</p>
+            <ul class="chips"><li>Agendar pelo WhatsApp</li><li>Aberto agora, pelo horário</li><li>Procedimentos</li><li>Galeria</li><li>Perguntas frequentes</li><li>Como chegar</li></ul>
+            <div class="proj__btns"><a class="btn" href="https://wa.me/554988746675?text=Oi%2C%20quero%20um%20site%20como%20o%20modelo%20do%20lash" target="_blank" rel="noopener">Quero um assim<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a><a class="btn btn--ghost" href="/sites-modelo/olhar-lash-studio" target="_blank" rel="noopener">Ver modelo ↗</a></div>
+          </div>
+        </article>
+      </div>
+      <p class="aviso rv">Os modelos desta página são negócios fictícios criados pela Luvi Sites para mostrar o trabalho. Nomes e endereços são inventados e as fotos vêm de banco de imagens gratuito. No seu site entram as suas fotos e as suas informações.</p>
+    </div>
+  </section>
+
+  <!-- PROCESSO -->
+  <section id="processo" aria-labelledby="processo-h">
+    <div class="wrap">
+      <div class="head"><p class="tag rv">// como funciona</p><h2 id="processo-h" class="rv" style="--d:.08s">Do WhatsApp ao site no ar, <span class="grad">sem complicação</span>.</h2><p class="rv" style="--d:.16s">Sem reunião, sem formulário comprido e sem pagar nada antes de ver.</p></div>
+      <div class="passos">
+        <div class="passo rv"><span class="passo__n">01</span><h3>Você chama</h3><p>Me conta o nome do negócio e onde ele aparece no Google ou no Instagram.</p></div>
+        <div class="passo rv" style="--d:.08s"><span class="passo__n">02</span><h3>Eu monto a prévia</h3><p>Com as suas fotos, serviços, horário, endereço e botão de agendar. Em até 24 horas.</p></div>
+        <div class="passo rv" style="--d:.16s"><span class="passo__n">03</span><h3>Você aprova</h3><p>Abre o link no celular e pede os ajustes que quiser. Mudamos até ficar do seu jeito.</p></div>
+        <div class="passo rv" style="--d:.24s"><span class="passo__n">04</span><h3>Vai para o ar</h3><p>Só então você paga, por Pix. O site é seu, e as atualizações de informação estão incluídas.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- O QUE VEM -->
+  <section id="inclui" aria-labelledby="inclui-h">
+    <div class="wrap inclui">
+      <div class="garantia rv">
+        <p class="tag">// garantia</p>
+        <h3>Você vê <span class="grad">antes</span> de pagar.</h3>
+        <p>Não gostou da prévia? Tudo bem, não custa nada. Preço fixo, combinado antes de começar, sem mensalidade escondida.</p>
+        <a class="btn" href="https://wa.me/554988746675?text=Oi%2C%20quero%20ver%20uma%20pr%C3%A9via%20do%20site%20do%20meu%20neg%C3%B3cio" target="_blank" rel="noopener">Pedir minha prévia<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+      </div>
+      <div>
+        <div class="head" style="margin-bottom:28px"><p class="tag rv">// o que vem no site</p><h2 id="inclui-h" class="rv" style="--d:.08s">Tudo o que o cliente procura <span class="grad">antes de marcar</span>.</h2></div>
+        <ul class="lista">
+          <li class="rv"><div><b>Botão de agendar pelo WhatsApp</b><span>O cliente toca e a conversa já abre com você.</span></div></li>
+          <li class="rv" style="--d:.06s"><div><b>Fotos do seu trabalho</b><span>Galeria com cortes, unhas, procedimentos ou o ambiente.</span></div></li>
+          <li class="rv"><div><b>Serviços e horários</b><span>Tudo à vista, sem o cliente precisar perguntar.</span></div></li>
+          <li class="rv" style="--d:.06s"><div><b>Mapa e "como chegar"</b><span>Um toque e o GPS leva até a sua porta.</span></div></li>
+          <li class="rv"><div><b>Feito para o celular</b><span>Abre rápido onde o seu cliente está.</span></div></li>
+          <li class="rv" style="--d:.06s"><div><b>Pronto para o Google</b><span>Títulos e informações organizados para aparecer nas buscas.</span></div></li>
+          <li class="rv"><div><b>Bonito no WhatsApp</b><span>O link mostra foto e nome quando você compartilha.</span></div></li>
+          <li class="rv" style="--d:.06s"><div><b>Atualizações incluídas</b><span>Mudou o horário ou o preço? É só me avisar.</span></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- DÚVIDAS -->
+  <section id="duvidas" aria-labelledby="duvidas-h">
+    <div class="wrap">
+      <div class="head"><p class="tag rv">// dúvidas</p><h2 id="duvidas-h" class="rv" style="--d:.08s">Perguntas que todo mundo faz.</h2></div>
+      <div class="faq">
+        <details class="rv"><summary>Preciso pagar alguma coisa para ver a prévia?</summary><p>Não. Você recebe o link da prévia, olha com calma e só paga se decidir colocar o site no ar.</p></details>
+        <details class="rv"><summary>Quanto tempo demora?</summary><p>A prévia fica pronta em até 24 horas depois que você me passa as informações. Os ajustes costumam sair no mesmo dia.</p></details>
+        <details class="rv"><summary>Preciso entender de internet ou de site?</summary><p>Não. Tudo é combinado pelo WhatsApp. Você só me diz o que quer mudar e eu faço.</p></details>
+        <details class="rv"><summary>Vou usar as minhas fotos?</summary><p>Sim. O site é montado com as fotos do seu trabalho e do seu espaço, as do Google e do Instagram ou outras que você me mandar.</p></details>
+        <details class="rv"><summary>Tem mensalidade?</summary><p>Não tem mensalidade. Você paga um valor fixo para colocar o site no ar e uma renovação por ano, os dois combinados antes de começar. As atualizações de informação estão incluídas.</p></details>
+        <details class="rv"><summary>Posso ter um endereço próprio, tipo meunegocio.com.br?</summary><p>Pode. Eu te ajudo a registrar o endereço e deixo o site funcionando nele.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAMADA FINAL -->
+  <section class="final" aria-labelledby="final-h">
+    <div class="wrap">
+      <div class="final__caixa rv">
+        <p class="tag">// próximo passo</p>
+        <h2 id="final-h">Quer ver o site do <span class="grad">seu negócio</span>?</h2>
+        <p>Chama no WhatsApp e em até 24 horas você recebe a prévia, sem compromisso.</p>
+        <a class="btn" href="https://wa.me/554988746675?text=Oi%2C%20vim%20pelo%20site%20da%20Luvi%20Sites%20e%20quero%20um%20site%20para%20o%20meu%20neg%C3%B3cio" target="_blank" rel="noopener">Chamar no WhatsApp<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+      </div>
     </div>
   </section>
 </main>
 
-<footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
+<footer class="closing">
   <div class="wrap">
-    <div class="closing__cta close--word">
-      <div class="section-head--split">
-        <div><h2 id="close-h">Quer ver o site do seu negócio?</h2><p class="t-lead">Chama no WhatsApp e em até 24 horas você recebe a prévia.</p></div>
-        <a class="btn btn--primary" href="https://wa.me/554988746675?text=Oi%2C%20vim%20pelo%20site%20da%20Luvi%20Sites%20e%20quero%20um%20site%20para%20o%20meu%20neg%C3%B3cio" target="_blank" rel="noopener">Chamar no WhatsApp<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    <div class="rodape">
+      <div>
+        <a class="brand" href="#top" aria-label="Luvi Sites, início"><b>luvi</b><span>sites</span><i aria-hidden="true"></i></a>
+        <p>Sites para salões, barbearias, clínicas, escritórios e pequenos negócios de Santa Catarina.</p>
       </div>
-      <p class="close__word" aria-hidden="true">LUVI SITES</p>
+      <nav aria-label="Rodapé">
+        <a href="#modelos">Modelos</a><a href="#processo">Como funciona</a><a href="#inclui">O que vem</a><a href="#duvidas">Dúvidas</a>
+        <a href="/">Luvi Dashboards</a><a href="https://wa.me/554988746675" target="_blank" rel="noopener">WhatsApp</a>
+      </nav>
     </div>
-    <div class="closing__links">
-      <div class="grid">
-        <div class="span-6 stack-4">
-          <a class="nav__logo logo-tile" href="/" aria-label="LUVI, início"><img class="brand-logo" src="img/luvi-logo-s.png" alt="LUVI" width="200" height="99" loading="lazy"></a>
-          <p class="footer__lede">Luvi Sites: sites para pequenos negócios de Santa Catarina.</p>
-        </div>
-        <div class="span-3 footer__col"><h3>Página</h3><ul><li><a href="#modelos">Modelos</a></li><li><a href="#como-funciona">Como funciona</a></li><li><a href="#o-que-vem">O que vem</a></li></ul></div>
-        <div class="span-3 footer__col"><h3>Luvi</h3><ul><li><a href="/">Dashboards Power BI</a></li><li><a href="https://wa.me/554988746675" target="_blank" rel="noopener">WhatsApp</a></li></ul></div>
-      </div>
-      <div class="footer__legal">
-        <span>&copy; 2026 Luvi Sites</span>
-      </div>
-    </div>
+    <div class="rodape__legal"><span>© 2026 Luvi Sites</span><span class="mono">feito à mão, sem template</span></div>
   </div>
 </footer>
 
+<a class="zap" href="https://wa.me/554988746675?text=Oi%2C%20vim%20pelo%20site%20da%20Luvi%20Sites" target="_blank" rel="noopener" aria-label="Conversar no WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.1.3.6 1.1 1.4 1.8 1 .9 1.8 1.1 2 1.2.3.1.4.1.6-.1l.8-1c.2-.2.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.8-.1 1.5Z"/></svg>
+</a>
+
 <script>
-  /* celulares da capa: com mouse, destaca o que está sob o cursor; no celular (sem mouse), alterna sozinho */
-  (function () {
-    var box = document.querySelector('.phones');
-    if (!box) return;
-    var fones = [].slice.call(box.querySelectorAll('.phone'));
-    function liga(f) { fones.forEach(function (x) { x.classList.toggle('is-on', x === f); }); box.classList.toggle('tem-foco', !!f); }
-    fones.forEach(function (f) { f.addEventListener('mouseenter', function () { liga(f); }); });
-    box.addEventListener('mouseleave', function () { liga(null); });
-    var semMouse = window.matchMedia('(hover: none)').matches;
-    var calmo = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (semMouse && !calmo) {
-      var i = 0;
-      setInterval(function () { liga(fones[i % fones.length]); i++; }, 2600);
+(function () {
+  var calmo = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* menu ganha fundo ao rolar */
+  var nav = document.getElementById('nav');
+  function rolou() { nav.classList.toggle('is-scrolled', window.scrollY > 20); }
+  rolou(); window.addEventListener('scroll', rolou, { passive: true });
+
+  /* elementos aparecem ao entrar na tela */
+  var rvs = [].slice.call(document.querySelectorAll('.rv'));
+  if ('IntersectionObserver' in window && !calmo) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    rvs.forEach(function (el) { io.observe(el); });
+  } else { rvs.forEach(function (el) { el.classList.add('is-in'); }); }
+
+  /* palavra que troca no título */
+  var palavras = [].slice.call(document.querySelectorAll('.troca > span'));
+  var w = 0;
+  if (!calmo && palavras.length > 1) setInterval(function () {
+    var atual = palavras[w]; w = (w + 1) % palavras.length; var prox = palavras[w];
+    atual.classList.remove('is-on'); atual.classList.add('is-out');
+    atual.setAttribute('aria-hidden', 'true'); prox.removeAttribute('aria-hidden');
+    prox.classList.remove('is-out'); prox.classList.add('is-on');
+    setTimeout(function () { atual.classList.remove('is-out'); }, 600);
+  }, 2200);
+
+  /* abas do mockup: trocam o modelo no computador e no celular; passam sozinhas até alguém clicar */
+  var abas = [].slice.call(document.querySelectorAll('.demo__tabs button'));
+  var pcs = [].slice.call(document.querySelectorAll('.demo .pc__tela img'));
+  var cels = [].slice.call(document.querySelectorAll('.demo .cel__tela img'));
+  var urls = ['navalhadeouro.com.br', 'studiobella.com.br', 'unhasdaclara.com.br', 'olharlash.com.br'];
+  var url = document.getElementById('demo-url');
+  var aba = 0, auto = null;
+  function mostra(i) {
+    aba = i;
+    abas.forEach(function (b, k) { b.setAttribute('aria-selected', k === i ? 'true' : 'false'); b.tabIndex = k === i ? 0 : -1; });
+    pcs.forEach(function (im, k) { im.classList.toggle('is-on', k === i); });
+    cels.forEach(function (im, k) { im.classList.toggle('is-on', k === i); });
+    url.textContent = urls[i];
+  }
+  abas.forEach(function (b, k) {
+    b.addEventListener('click', function () { clearInterval(auto); mostra(k); });
+    b.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        var n = (aba + (e.key === 'ArrowRight' ? 1 : abas.length - 1)) % abas.length;
+        clearInterval(auto); mostra(n); abas[n].focus();
+      }
+    });
+  });
+  if (!calmo) auto = setInterval(function () { mostra((aba + 1) % abas.length); }, 4200);
+
+  /* campo de pontos da capa: uma rede dourada e azul que se aproxima do mouse */
+  var cv = document.getElementById('campo'); if (!cv || !cv.getContext) return;
+  var ctx = cv.getContext('2d'), pts = [], W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+  var mouse = { x: -9999, y: -9999 };
+  function monta() {
+    var r = cv.getBoundingClientRect(); W = r.width; H = r.height;
+    cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var n = Math.round(Math.min(110, W * H / 13000)); pts = [];
+    for (var i = 0; i < n; i++) pts.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .25, vy: (Math.random() - .5) * .25, o: Math.random() < .25 });
+  }
+  function quadro() {
+    ctx.clearRect(0, 0, W, H);
+    for (var i = 0; i < pts.length; i++) {
+      var p = pts[i];
+      if (!calmo) { p.x += p.vx; p.y += p.vy; if (p.x < 0 || p.x > W) p.vx *= -1; if (p.y < 0 || p.y > H) p.vy *= -1; }
+      var dx = mouse.x - p.x, dy = mouse.y - p.y, dm = Math.sqrt(dx * dx + dy * dy);
+      if (dm < 180 && !calmo) { p.x += dx * .006; p.y += dy * .006; }
+      for (var j = i + 1; j < pts.length; j++) {
+        var q = pts[j], ex = p.x - q.x, ey = p.y - q.y, d = ex * ex + ey * ey;
+        if (d < 15000) { var a = (1 - d / 15000) * .28; ctx.strokeStyle = p.o || q.o ? 'rgba(230,181,60,' + a + ')' : 'rgba(110,160,255,' + a + ')'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke(); }
+      }
+      var g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.o ? 3.2 : 2.4);
+      g.addColorStop(0, p.o ? 'rgba(246,217,138,.95)' : 'rgba(150,190,255,.9)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, p.y, p.o ? 3.2 : 2.4, 0, Math.PI * 2); ctx.fill();
     }
-  })();
+    if (!calmo) requestAnimationFrame(quadro);
+  }
+  var hero = cv.parentElement;
+  hero.addEventListener('pointermove', function (e) { var r = cv.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; });
+  hero.addEventListener('pointerleave', function () { mouse.x = mouse.y = -9999; });
+  var t; window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(monta, 150); });
+  monta(); quadro();
+})();
 </script>
-<script type="module" src="assets/system.js"></script>
-<script type="module" src="assets/motion/motion.js"></script>
-<script type="module" src="assets/layout/layout.js"></script>
 </body>
 </html>
