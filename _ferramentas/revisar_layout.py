@@ -43,7 +43,9 @@ JS = r"""
     if (a.closest('.nav') || b.closest('.nav')) continue;
     const w = Math.min(ra.right, rb.right) - Math.max(ra.left, rb.left);
     const h = Math.min(ra.bottom, rb.bottom) - Math.max(ra.top, rb.top);
-    if (w > 4 && h > 4) out.sobrepostos.push(nome(a) + '  ×  ' + nome(b));
+    // só conta quando cobre parte real do texto menor (linhas bem juntas de um título se tocam sem se sobrepor)
+    const menor = Math.min(ra.width * ra.height, rb.width * rb.height);
+    if (w > 4 && h > 4 && (w * h) / menor > 0.25) out.sobrepostos.push(nome(a) + '  ×  ' + nome(b));
   }
   out.sobrepostos = out.sobrepostos.slice(0, 8);
   return out;
