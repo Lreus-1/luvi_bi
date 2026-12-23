@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; width: 1500px; font-family: "Bricolage Grotesque", sans-serif; background: #070b14; color: #eef2f8; }
+  .op { display: grid; grid-template-columns: 90px 1fr 1fr 260px; align-items: center; gap: 0; border-bottom: 1px solid rgba(160,185,220,.14); }
+  .op > div { height: 250px; display: grid; place-items: center; }
+  .n { font: 500 46px/1 "IBM Plex Mono", monospace; color: #e6b53c; }
+  .escuro { background: radial-gradient(ellipse at 80% 0%, rgba(61,123,255,.18), transparent 60%), linear-gradient(160deg, #0d1526, #070b14); }
+  .claro { background: linear-gradient(160deg, #ffffff, #eef2f7); color: #13233d; }
+  .icones { background: linear-gradient(160deg, #111a2c, #0a101d); display: flex !important; gap: 22px; justify-content: center; align-items: center; }
+  .marca { display: flex; align-items: center; gap: 18px; }
+  .wm { font-weight: 800; font-size: 64px; letter-spacing: -.045em; line-height: 1; }
+  .wm span { font-weight: 500; opacity: .62; }
+  .claro .wm span { opacity: .55; }
+  .wm i { display: inline-block; width: 13px; height: 13px; border-radius: 50%; margin-left: 4px; background: linear-gradient(135deg, #f6d98a, #c98d1a); }
+  .pilha { display: grid; gap: 6px; }
+  .pilha .wm { font-size: 72px; }
+  .pilha small { font: 500 17px/1 "IBM Plex Mono", monospace; letter-spacing: .55em; color: #e6b53c; padding-left: 4px; }
+  .claro .pilha small { color: #b07a10; }
+  svg { display: block; }
+  .ttl { position: absolute; }
+</style></head><body>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <linearGradient id="ouro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6d98a"/><stop offset=".5" stop-color="#e6b53c"/><stop offset="1" stop-color="#c98d1a"/></linearGradient>
+    <linearGradient id="noite" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22406a"/><stop offset="1" stop-color="#0b1426"/></linearGradient>
+    <linearGradient id="azul" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7fb2ff"/><stop offset="1" stop-color="#3d7bff"/></linearGradient>
+
+    <!-- A: o L da Luvi com o ponto dourado (o mesmo ponto da marca em texto) -->
+    <symbol id="A" viewBox="0 0 64 64">
+      <rect width="64" height="64" rx="16" fill="url(#noite)"/>
+      <rect x=".75" y=".75" width="62.5" height="62.5" rx="15.25" fill="none" stroke="rgba(246,217,138,.35)" stroke-width="1.5"/>
+      <path d="M21 15v29h22" fill="none" stroke="url(#ouro)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="44" cy="19" r="5.5" fill="url(#ouro)"/>
+    </symbol>
+
+    <!-- B: uma janela de site com o L dentro -->
+    <symbol id="B" viewBox="0 0 64 64">
+      <rect width="64" height="64" rx="16" fill="url(#ouro)"/>
+      <rect x="10" y="12" width="44" height="40" rx="8" fill="url(#noite)"/>
+      <circle cx="17" cy="19" r="2" fill="#f6d98a"/><circle cx="23" cy="19" r="2" fill="#f6d98a" opacity=".6"/><circle cx="29" cy="19" r="2" fill="#f6d98a" opacity=".35"/>
+      <path d="M24 28v15h16" fill="none" stroke="url(#ouro)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+
+    <!-- C: um balão de conversa (o cliente chamando) desenhado como um L -->
+    <symbol id="C" viewBox="0 0 64 64">
+      <rect width="64" height="64" rx="32" fill="url(#noite)"/>
+      <rect x=".75" y=".75" width="62.5" height="62.5" rx="31.25" fill="none" stroke="rgba(246,217,138,.35)" stroke-width="1.5"/>
+      <path d="M18 17h22a8 8 0 0 1 8 8v12a8 8 0 0 1-8 8H27l-9 7V17z" fill="none" stroke="url(#ouro)" stroke-width="5.5" stroke-linejoin="round"/>
+      <circle cx="29" cy="31" r="3" fill="url(#ouro)"/><circle cx="38" cy="31" r="3" fill="url(#azul)"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="op">
+  <div class="n">A</div>
+  <div class="escuro"><div class="marca"><svg width="78" height="78"><use href="#A"/></svg><div class="wm">luvi<span>sites</span></div></div></div>
+  <div class="claro"><div class="marca"><svg width="78" height="78"><use href="#A"/></svg><div class="wm">luvi<span>sites</span></div></div></div>
+  <div class="icones"><svg width="96" height="96"><use href="#A"/></svg><svg width="48" height="48"><use href="#A"/></svg><svg width="24" height="24"><use href="#A"/></svg></div>
+</div>
+<div class="op">
+  <div class="n">B</div>
+  <div class="escuro"><div class="marca"><svg width="78" height="78"><use href="#B"/></svg><div class="wm">luvi<span>sites</span><i></i></div></div></div>
+  <div class="claro"><div class="marca"><svg width="78" height="78"><use href="#B"/></svg><div class="wm">luvi<span>sites</span><i></i></div></div></div>
+  <div class="icones"><svg width="96" height="96"><use href="#B"/></svg><svg width="48" height="48"><use href="#B"/></svg><svg width="24" height="24"><use href="#B"/></svg></div>
+</div>
+<div class="op">
+  <div class="n">C</div>
+  <div class="escuro"><div class="marca"><svg width="84" height="84"><use href="#C"/></svg><div class="pilha"><div class="wm">luvi</div><small>SITES</small></div></div></div>
+  <div class="claro"><div class="marca"><svg width="84" height="84"><use href="#C"/></svg><div class="pilha"><div class="wm">luvi</div><small>SITES</small></div></div></div>
+  <div class="icones"><svg width="96" height="96"><use href="#C"/></svg><svg width="48" height="48"><use href="#C"/></svg><svg width="24" height="24"><use href="#C"/></svg></div>
+</div>
+</body></html>
