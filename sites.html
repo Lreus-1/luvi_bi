@@ -57,7 +57,7 @@
   /* hero: two phones showing two of the model sites */
   .hero__media { background: none; overflow: visible; border-radius: 0; }
   .hero__media::after { display: none; }
-  .phones { padding-top: 48px; }
+  .phones { padding-top: 64px; padding-bottom: 16px; }
   .phones { position: relative; display: flex; justify-content: center; align-items: flex-end; gap: 0; min-height: 420px; }
   .phone { width: min(46%, 250px); aspect-ratio: 390 / 780; border-radius: 34px; overflow: hidden; background: #0b1620;
     box-shadow: inset 0 0 0 9px #0b1620, 0 24px 60px rgba(0,0,0,.35); position: relative; }
@@ -98,6 +98,54 @@
   .garantia .btn { background: #e6b53c; color: #1b3a5a; border-color: #e6b53c; margin-top: 8px; }
   .garantia .btn:hover { background: #f0c964; }
   @media (max-width: 639px) { .phones { min-height: 340px; margin-top: 12px; } }
+
+  /* ---------- bugs de altura: a capa e o rodapé crescem com o conteúdo em vez de vazar ---------- */
+  main > .hero { height: auto !important; min-height: 100svh; }
+  main > .hero > .wrap { height: auto !important; }
+  main > .hero { grid-template-rows: auto !important; }
+  .hero .hero__grid, .hero .hero__text { height: auto !important; min-height: 0 !important; }
+  .hero .hero__media, .hero .hero__text { flex: none !important; }
+  .hero .hero__media { height: auto !important; min-height: 0 !important; max-height: none !important; }
+  .phone { background: linear-gradient(160deg, #1b2a3a 0%, #0b1620 60%, #05090e 100%); }
+  .modelo__tela { background: linear-gradient(180deg, #eef3f9, #dfe7f1); }
+  footer.closing { height: auto !important; min-height: 0 !important; }
+  footer.closing > .wrap { height: auto !important; display: grid; gap: clamp(36px, 6vw, 72px); }
+  footer.closing .close__word { margin-top: clamp(24px, 4vw, 48px); white-space: nowrap; font-size: clamp(52px, 13vw, 200px); }
+
+  /* ---------- sem cores sólidas: fundos, quadros, botões e marcas em degradê ---------- */
+  body { background: linear-gradient(180deg, #f8fafd 0%, #eef3f9 100%); }
+  main > section:not(.hero) { background: radial-gradient(ellipse at 90% 0%, rgba(230,181,60,.07) 0%, transparent 45%), linear-gradient(180deg, #f9fbfd 0%, #f0f4f9 100%); }
+  main > section.ground-surface { background: radial-gradient(ellipse at 10% 100%, rgba(35,75,115,.08) 0%, transparent 50%), linear-gradient(160deg, #eef3f9 0%, #e2eaf3 100%); }
+  .nav, .nav--tone { background: linear-gradient(90deg, #1f4569 0%, #2b5781 60%, #34628e 100%) !important; }
+  footer.closing.ground-inverse { background: radial-gradient(ellipse at 85% 15%, rgba(230,181,60,.14) 0%, transparent 55%), linear-gradient(160deg, #1d3f62 0%, #234b73 45%, #2f5c87 100%); }
+  .btn--primary { background: linear-gradient(135deg, #2f5c87 0%, #1d3f62 100%); border-color: transparent; color: #fff; }
+  .nav .btn--primary, .ground-inverse .btn--primary, .garantia .btn {
+    background: linear-gradient(135deg, #f3cf6d 0%, #e6b53c 50%, #d39a22 100%); border-color: transparent; color: #1b3a5a; }
+  .btn--primary { transition: filter .2s ease, transform .2s ease, box-shadow .2s ease; }
+  .btn--primary:hover { filter: brightness(1.06); transform: translateY(-1px); box-shadow: 0 8px 22px rgba(0,0,0,.18); }
+  .section-head h2::before { background: linear-gradient(90deg, #e6b53c, #f3cf6d); }
+  .hero__kicker .dot { background: radial-gradient(circle at 35% 35%, #f6d98a, #d39a22); }
+  .modelo { background: linear-gradient(180deg, #ffffff 0%, #f3f6fa 100%); }
+  .garantia { background: radial-gradient(ellipse at 100% 0%, rgba(230,181,60,.22) 0%, transparent 55%), linear-gradient(150deg, #1d3f62 0%, #2f5c87 100%); box-shadow: 0 18px 40px rgba(29,63,98,.25); }
+  .itens li::before { background: linear-gradient(135deg, #f3cf6d 0%, #d39a22 100%); }
+  .logo-tile { background: linear-gradient(180deg, #ffffff 0%, #eef2f7 100%); }
+
+  /* ---------- celulares da capa: o que está sob o mouse vem para a frente ---------- */
+  .phone { cursor: pointer; transition: transform .55s cubic-bezier(.2,.8,.2,1), filter .45s ease, box-shadow .45s ease, opacity .45s ease; will-change: transform; }
+  .phone:first-child { z-index: 1; }
+  .phone + .phone { z-index: 2; }
+  .phone::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+    background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.18) 48%, transparent 66%); background-size: 250% 100%;
+    background-position: 120% 0; transition: background-position .9s ease; }
+  .phones .phone.is-on { z-index: 3; filter: none; opacity: 1;
+    box-shadow: inset 0 0 0 9px #0b1620, 0 0 0 2px rgba(243,207,109,.7), 0 34px 80px rgba(0,0,0,.45); }
+  .phones .phone.is-on::after { background-position: -40% 0; }
+  .phones .phone:first-child.is-on { transform: translateY(-14px) rotate(0deg) scale(1.08); }
+  .phones .phone + .phone.is-on { transform: translateY(-50px) rotate(0deg) scale(1.08); }
+  .phones.tem-foco .phone:not(.is-on) { filter: saturate(.6) brightness(.78); opacity: .9; }
+  .phones.tem-foco .phone:first-child:not(.is-on) { transform: rotate(-6deg) translateX(-14px) scale(.94); }
+  .phones.tem-foco .phone + .phone:not(.is-on) { transform: translateY(-30px) rotate(6deg) translateX(14px) scale(.94); }
+  @media (prefers-reduced-motion: reduce) { .phone, .phone::after { transition: none; } }
 </style>
 </head>
 <body>
@@ -136,7 +184,7 @@
         </div>
       </div>
       <div class="hero__media span-7 start-6">
-        <div class="phones" aria-hidden="true">
+        <div class="phones">
           <div class="phone"><img src="img/modelos/barbearia-navalha-de-ouro.jpg" alt="" width="780" height="1560" fetchpriority="high"></div>
           <div class="phone"><img src="img/modelos/olhar-lash-studio.jpg" alt="" width="780" height="1560"></div>
         </div>
@@ -239,6 +287,23 @@
   </div>
 </footer>
 
+<script>
+  /* celulares da capa: com mouse, destaca o que está sob o cursor; no celular (sem mouse), alterna sozinho */
+  (function () {
+    var box = document.querySelector('.phones');
+    if (!box) return;
+    var fones = [].slice.call(box.querySelectorAll('.phone'));
+    function liga(f) { fones.forEach(function (x) { x.classList.toggle('is-on', x === f); }); box.classList.toggle('tem-foco', !!f); }
+    fones.forEach(function (f) { f.addEventListener('mouseenter', function () { liga(f); }); });
+    box.addEventListener('mouseleave', function () { liga(null); });
+    var semMouse = window.matchMedia('(hover: none)').matches;
+    var calmo = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (semMouse && !calmo) {
+      var i = 0;
+      setInterval(function () { liga(fones[i % fones.length]); i++; }, 2600);
+    }
+  })();
+</script>
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>
